@@ -122,3 +122,24 @@ nics = {
     private_ip_address_allocation = "Dynamic"
   }
 }
+vms-linux = {
+  vm01 = {
+    name                = "vm-nextops-dev-01"
+    resource_group_name = "rg-nextops-dev-001"
+    location            = "Central India"
+    size                ="Standard_D2s_v5"
+
+    admin_username = "azureadmin"
+    admin_password = "h@llo123"
+
+    nic_name = "nic-nextops-dev-01"
+
+    caching              = "ReadWrite"
+    storage_account_type = "Standard_LRS"
+
+    publisher = "Canonical"
+    offer     = "0001-com-ubuntu-server-jammy"
+    sku       = "22_04-lts"
+    version   = "latest"
+  }
+}
