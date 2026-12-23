@@ -1,17 +1,50 @@
-variable "rgs" {}
-variable "vnets" {}
-variable "subnets" {}
-variable "nsgs" {}
-variable "nsg_associations" {}
-variable "public_ips" {}
-variable "nat_gateways" {}
-variable "nat_public_ip_associations" {}
 
-variable "nat_subnet_associations" {}
-variable "nics" {}
-variable "vms-linux" {}
+variable "rgs" {
+  type = any
+}
+
+variable "vnets" {
+  type = any
+}
+
+variable "subnets" {
+  type = any
+}
+
+variable "nsgs" {
+  type = any
+}
+
+variable "nsg_associations" {
+  type = any
+}
+
+variable "public_ips" {
+  type = any
+}
+
+variable "nat_gateways" {
+  type = any
+}
+
+variable "nat_public_ip_associations" {
+  type = any
+}
+
+variable "nat_subnet_associations" {
+  type = any
+}
+
+variable "nics" {
+  type = any
+}
+
+variable "vms-linux" {
+  type = any
+}
+
 variable "admin_password_linux" {
   description = "Administrator password for Linux virtual machines"
-  type      = string
-  sensitive = true
+  type        = string
+  sensitive   = true
 }

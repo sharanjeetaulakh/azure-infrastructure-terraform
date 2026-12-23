@@ -67,7 +67,7 @@ nat_gateways = {
     name                = "nat-nextops-dev-01"
     location            = "Central India"
     resource_group_name = "rg-nextops-dev-001"
-    sku_name             = "Standard"
+    sku_name            = "Standard"
   }
 }
 
@@ -127,11 +127,10 @@ vms-linux = {
     name                = "vm-nextops-dev-01"
     resource_group_name = "rg-nextops-dev-001"
     location            = "Central India"
-    size                ="Standard_D2s_v5"
+    size                = "Standard_D2s_v5"
 
     admin_username = "azureadmin"
-    admin_password = "h@llo123"
-
+ admin_password = "h@llo123"
     nic_name = "nic-nextops-dev-01"
 
     caching              = "ReadWrite"

@@ -1,4 +1,8 @@
-# NSG subnet lookup
+
+# =====================================================
+# 1. NSG SUBNET LOOKUP
+# =====================================================
+
 data "azurerm_subnet" "subnet" {
   for_each = var.nsg_associations
 
@@ -9,7 +13,11 @@ data "azurerm_subnet" "subnet" {
   resource_group_name  = each.value.resource_group_name
 }
 
-# NSG lookup
+
+# =====================================================
+# 2. NSG LOOKUP
+# =====================================================
+
 data "azurerm_network_security_group" "nsg" {
   for_each = var.nsg_associations
 
@@ -19,7 +27,11 @@ data "azurerm_network_security_group" "nsg" {
   resource_group_name = each.value.resource_group_name
 }
 
-# NAT Gateway lookup
+
+# =====================================================
+# 3. NAT GATEWAY LOOKUP
+# =====================================================
+
 data "azurerm_nat_gateway" "nat" {
   for_each = var.nat_public_ip_associations
 
@@ -29,7 +41,11 @@ data "azurerm_nat_gateway" "nat" {
   resource_group_name = each.value.resource_group_name
 }
 
-# Public IP lookup
+
+# =====================================================
+# 4. PUBLIC IP LOOKUP
+# =====================================================
+
 data "azurerm_public_ip" "pip" {
   for_each = var.nat_public_ip_associations
 
@@ -39,7 +55,11 @@ data "azurerm_public_ip" "pip" {
   resource_group_name = each.value.resource_group_name
 }
 
-# NAT subnet lookup
+
+# =====================================================
+# 5. NAT SUBNET LOOKUP
+# =====================================================
+
 data "azurerm_subnet" "nat_subnet_asso" {
   for_each = var.nat_subnet_associations
 
@@ -50,7 +70,11 @@ data "azurerm_subnet" "nat_subnet_asso" {
   resource_group_name  = each.value.resource_group_name
 }
 
-# NAT Gateway subnet lookup
+
+# =====================================================
+# 6. NAT GATEWAY SUBNET LOOKUP
+# =====================================================
+
 data "azurerm_nat_gateway" "subnet_nat" {
   for_each = var.nat_subnet_associations
 
@@ -59,6 +83,11 @@ data "azurerm_nat_gateway" "subnet_nat" {
   name                = each.value.nat_gateway_name
   resource_group_name = each.value.resource_group_name
 }
+
+
+# =====================================================
+# 7. NIC SUBNET LOOKUP
+# =====================================================
 
 data "azurerm_subnet" "nic_subnet" {
   for_each = var.nics
