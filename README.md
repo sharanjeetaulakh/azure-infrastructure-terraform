@@ -1,26 +1,80 @@
-Azure Infrastructure Deployment Using Terraform Modules
-Overview
+# Azure Infrastructure Deployment Using Terraform Modules
 
-This project provisions Azure infrastructure using reusable Terraform modules hosted on GitHub.
+<p align="center">
+  <strong>Modular Infrastructure as Code | Azure | Terraform | GitHub</strong>
+</p>
 
-The infrastructure is designed for a Development environment and follows a modular approach to create and manage Azure networking resources.
+<p align="center">
+  <img src="https://img.shields.io/badge/Cloud-Microsoft%20Azure-0078D4?logo=microsoftazure&logoColor=white" />
+  <img src="https://img.shields.io/badge/IaC-Terraform-7B42BC?logo=terraform&logoColor=white" />
+  <img src="https://img.shields.io/badge/Environment-Development-2EA44F" />
+  <img src="https://img.shields.io/badge/Architecture-Modular-orange" />
+</p>
 
-Architecture
+---
 
-The following Azure resources are provisioned:
+## Overview
 
-Azure Resource Group
-Azure Virtual Network (VNet)
-Azure Subnets
-Network Security Groups (NSGs)
-NSG Subnet Associations
-Azure Public IP
-Azure NAT Gateway
-NAT Gateway Public IP Association
-NAT Gateway Subnet Associations
-Azure Network Interface (NIC)
-Project Structure
-text
+This project automates the deployment of Azure networking infrastructure using **reusable Terraform modules hosted in GitHub repositories**.
+
+It follows a modular Infrastructure as Code (IaC) approach, allowing Azure resources to be provisioned, managed, and maintained through centralized configuration and reusable components.
+
+The implementation focuses on a Development environment with scalable networking components and clearly defined resource dependencies.
+
+## Architecture
+
+The deployment provisions the following Azure infrastructure components:
+
+- Azure Resource Group
+- Virtual Network (VNet)
+- Subnets
+- Network Security Groups (NSGs)
+- NSG–Subnet Associations
+- Public IP Address
+- NAT Gateway
+- NAT Gateway–Public IP Association
+- NAT Gateway–Subnet Association
+- Network Interface (NIC)
+
+## Infrastructure Architecture
+
+```text
+                  Azure Subscription
+                         |
+                         v
+                  Resource Group
+                         |
+                         v
+                  Virtual Network
+                         |
+                         v
+                      Subnets
+                         |
+             +-----------+-----------+
+             |                       |
+             v                       v
+            NSG                  NAT Gateway
+             |                       |
+             v                       v
+       NSG Association          Public IP
+                                     |
+                                     v
+                           NAT Gateway Public IP
+                               Association
+                                     |
+                                     v
+                           NAT Gateway Subnet
+                               Association
+
+                    Subnet + Public IP
+                           |
+                           v
+                  Network Interface
+```
+
+## Project Structure
+
+```text
 dev/
 ├── main.tf
 ├── data.tf
@@ -28,156 +82,62 @@ dev/
 ├── providers.tf
 ├── dev.tfvars
 └── README.md
+```
 
-Terraform Modules
+| File | Responsibility |
+|---|---|
+| `main.tf` | Reusable module declarations |
+| `data.tf` | Azure resource data lookups |
+| `variables.tf` | Input variable definitions |
+| `providers.tf` | Terraform and AzureRM provider configuration |
+| `dev.tfvars` | Development environment values |
+| `README.md` | Project documentation |
 
-This project uses the following reusable GitHub modules:
+## Reusable Terraform Modules
 
-Module	Purpose
-Resource Group	Creates Azure Resource Groups
-VNet	Creates Virtual Networks
-Subnet	Creates Subnets
-NSG	Creates Network Security Groups
-NSG Association	Associates NSGs with Subnets
-Public IP	Creates Public IP Addresses
-NAT Gateway	Creates NAT Gateways
-NAT Association	Associates NAT Gateway with Public IP and Subnets
-NIC	Creates Network Interfaces
-GitHub Module Sources
+The project consumes modules from GitHub repositories.
 
-Resource Group
+| Module | Responsibility |
+|---|---|
+| Resource Group | Creates Azure Resource Groups |
+| VNet | Provisions Virtual Networks |
+| Subnet | Creates VNet Subnets |
+| NSG | Creates Network Security Groups |
+| NSG Association | Associates NSGs with Subnets |
+| Public IP | Provisions Public IP Addresses |
+| NAT Gateway | Creates NAT Gateway resources |
+| NAT Association | Connects NAT Gateways with Public IPs and Subnets |
+| NIC | Creates Network Interfaces |
 
-hcl
+### GitHub Module Sources
+
+**Resource Group Module**
+
+```hcl
 git::https://github.com/sharanjeetaulakh/terraform-azure-resource-group.git
+```
 
+**Azure Networking Modules**
 
-Azure Networking
+```hcl
+git::https://github.com/sharanjeetaulakh/terraform-azure-networking.git//modules/<module-folder>
+```
 
-hcl
-git::https://github.com/sharanjeetaulakh/terraform-azure-networking.git
+Each networking module is maintained independently within the shared repository and referenced through its respective module directory.
 
-Prerequisites
+## Environment Configuration
 
-Before deploying the infrastructure, ensure the following tools are installed:
-
-Terraform
-Azure CLI
-Azure Subscription
-Git
-Azure Authentication
-
-Login to Azure:
-
-bash
-az login
-
-
-Check the active subscription:
-
-bash
-az account show
-
-
-Set the required subscription:
-
-bash
-az account set --subscription "YOUR_SUBSCRIPTION_ID"
-
-Configuration
-
-The project uses dev.tfvars to manage development environment-specific values.
+Development-specific configurations are maintained in `dev.tfvars`.
 
 Example:
 
-hcl
+```hcl
 rgs = {
   dev = {
     name     = "rg-nextops-dev-001"
     location = "Central India"
   }
 }
+```
 
-
-The configuration file contains values for:
-
-Resource Groups
-Virtual Networks
-Subnets
-Network Security Groups
-Public IP Addresses
-NAT Gateways
-Resource Associations
-Network Interfaces
-Deployment Steps
-1. Initialize Terraform
-
-Download the required providers and modules:
-
-bash
-terraform init
-
-2. Format Terraform Files
-bash
-terraform fmt -recursive
-
-3. Validate Configuration
-bash
-terraform validate
-
-4. Generate Execution Plan
-bash
-terraform plan -var-file="dev.tfvars"
-
-5. Deploy Infrastructure
-
-After reviewing the execution plan:
-
-bash
-terraform apply -var-file="dev.tfvars"
-
-6. Destroy Infrastructure
-
-To remove the resources managed by this Terraform configuration:
-
-bash
-terraform destroy -var-file="dev.tfvars"
-
-
-Warning: Destroying infrastructure permanently removes the managed Azure resources.
-
-Dependency Flow
-
-Terraform uses the following dependency sequence:
-
-text
-Resource Group
-      |
-      v
-Virtual Network
-      |
-      v
-    Subnets
-      |
-      +----------------+
-      |                |
-      v                v
-     NSG          NAT Gateway
-      |                |
-      v                v
-NSG Association   NAT Association
-                       |
-                       v
-                  Public IP
-
-Subnets + Public IP
-        |
-        v
-       NIC
-
-Important Notes
-All resource names and configurations are maintained in dev.tfvars.
-Module declarations are maintained in main.tf.
-Azure resource lookups are maintained in data.tf.
-Variable declarations are maintained in variables.tf.
-Provider configuration is maintained in providers.tf.
-**Data
+The configuration supports centralized management of
