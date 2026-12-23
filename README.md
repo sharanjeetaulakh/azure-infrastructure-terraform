@@ -1,75 +1,118 @@
-# ☁️ Azure Infrastructure as Code | Terraform
+# ☁️ Azure Infrastructure Automation | Terraform
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Cloud-Microsoft%20Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Microsoft-Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white"/>
   <img src="https://img.shields.io/badge/IaC-Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Platform-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"/>
-  <img src="https://img.shields.io/badge/Automation-GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
+  <img src="https://img.shields.io/badge/OS-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Automation-DevOps-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
 </p>
 
 <p align="center">
-  **Building scalable, reusable and production-oriented Azure infrastructure with Terraform.**
+  <b>Automating Azure Infrastructure with Reusable Terraform Modules</b>
+  <br/>
+  <sub>Modular Architecture • Infrastructure as Code • Environment-Based Deployment</sub>
 </p>
 
 ---
 
 ## 🚀 Project Overview
 
-This repository demonstrates end-to-end Azure infrastructure deployment using reusable Terraform modules hosted on GitHub.
+This project automates the provisioning of Azure infrastructure using reusable Terraform modules hosted in GitHub repositories.
 
-Each Azure resource is managed independently through modular configurations, making infrastructure easier to maintain, reuse and scale across multiple environments.
+The infrastructure follows a modular architecture where each Azure resource is managed independently and integrated through a centralized Terraform configuration.
+
+The same infrastructure code can be reused across Development, QA, Testing and Production environments with environment-specific configurations.
 
 ## 🏗️ Infrastructure Architecture
 
 ```text
-                 AZURE CLOUD
-                      │
-               Resource Group
-                      │
-              Virtual Network
-                      │
-                   Subnet
-                      │
-           ┌──────────┴──────────┐
-           │                     │
-          NSG                 NAT Gateway
-           │                     │
-     NSG Association       NAT Association
-           │                     │
-           └──────────┬──────────┘
-                      │
-                  Public IP
-                      │
-               Network Interface
-                      │
-                Linux VM
+                   MICROSOFT AZURE
+                          │
+                    Resource Group
+                          │
+                   Virtual Network
+                          │
+                        Subnet
+                          │
+             ┌────────────┴────────────┐
+             │                         │
+      Network Security Group      NAT Gateway
+             │                         │
+       NSG Association           Public IP
+             │                         │
+             │                  NAT Association
+             │                         │
+             └────────────┬────────────┘
+                          │
+                   Network Interface
+                          │
+                    Linux Virtual
+                       Machine
 ```
 
-## ⚙️ Key Features
+## ⚙️ Infrastructure Components
+
+The project provisions the following Azure resources:
+
+- Resource Group
+- Virtual Network
+- Subnet
+- Network Security Group
+- Network Security Group Association
+- Public IP Address
+- NAT Gateway
+- NAT Gateway Association
+- Network Interface (NIC)
+- Linux Virtual Machine
+
+## ✨ Key Features
 
 - ♻️ Reusable GitHub Terraform modules
 - 🔄 Dynamic resource provisioning using `for_each`
 - 🌍 Environment-specific configurations
-- 🧩 Modular infrastructure design
-- 🔐 Network security configuration
-- 📡 Public IP and NAT Gateway integration
-- 🖥️ Linux Virtual Machine provisioning
-- 📈 Scalable and maintainable architecture
+- 🧩 Modular and scalable architecture
+- 🔐 Network Security Group integration
+- 🌐 Public IP and NAT Gateway configuration
+- 🖥️ Linux Virtual Machine deployment
+- 📤 Terraform outputs for resource information
+- 🔗 Git-based module source management
+- 📈 Consistent and maintainable infrastructure
 
-## 📁 Project Structure
+## 📁 Repository Structure
 
 ```text
 terraform-azure-infrastructure/
 │
-├── main.tf
-├── provider.tf
-├── variables.tf
-├── terraform.tfvars
-├── outputs.tf
+├── modules/
+│   ├── azurerm_resource_group/
+│   ├── azurerm_vnet/
+│   ├── azurerm_subnet/
+│   ├── azurerm_nsg/
+│   ├── azurerm_nsg_association/
+│   ├── azurerm_public_ip/
+│   ├── azurerm_nat_gateway/
+│   ├── azurerm_nat_associations/
+│   ├── azurerm_nic/
+│   └── azurerm_VM/
 │
-└── environments/
-    ├── dev/
-    └── qa/
+├── environment/
+│   ├── dev/
+│   │   ├── main.tf
+│   │   ├── provider.tf
+│   │   ├── variables.tf
+│   │   ├── terraform.tfvars
+│   │   ├── outputs.tf
+│   │   └── backend.tf
+│   │
+│   └── qa/
+│       ├── main.tf
+│       ├── provider.tf
+│       ├── variables.tf
+│       ├── terraform.tfvars
+│       ├── outputs.tf
+│       └── backend.tf
+│
+└── README.md
 ```
 
 ## 🛠️ Technology Stack
@@ -78,62 +121,21 @@ terraform-azure-infrastructure/
 |---|---|
 | Microsoft Azure | Cloud Infrastructure |
 | Terraform | Infrastructure as Code |
-| Azure CLI | Authentication & Management |
-| GitHub | Module Source Control |
-| Linux | Virtual Machine Operating System |
+| AzureRM Provider | Azure Resource Management |
+| Azure CLI | Authentication |
+| Git & GitHub | Version Control |
+| Linux | Virtual Machine OS |
 
-## 🚀 Deployment Workflow
+## 🔐 Prerequisites
 
-**01 — Authenticate**
-```bash
-az login
-```
+Before deploying the infrastructure, ensure the following are installed:
 
-**02 — Initialize**
-```bash
-terraform init
-```
+- Azure Subscription
+- Terraform CLI
+- Azure CLI
+- Git
+- Appropriate Azure permissions
 
-**03 — Validate**
-```bash
-terraform validate
-```
+## 🚀 Deployment Guide
 
-**04 — Format**
-```bash
-terraform fmt -recursive
-```
-
-**05 — Plan**
-```bash
-terraform plan
-```
-
-**06 — Apply**
-```bash
-terraform apply
-```
-
-**07 — Destroy**
-```bash
-terraform destroy
-```
-
-## 🌐 Environment Strategy
-
-The same reusable infrastructure modules can be configured for:
-
-- `dev` – Development
-- `qa` – Quality Assurance
-- `test` – Testing
-- `prod` – Production
-
-Resource configurations can be adjusted independently through environment-specific variable files.
-
----
-
-<p align="center">
-  **⚡ Automate. Standardize. Scale.**
-  <br/>
-  <sub>Azure Infrastructure | Terraform | DevOps Engineering</sub>
-</p>
+### 1. Azure Authentication
