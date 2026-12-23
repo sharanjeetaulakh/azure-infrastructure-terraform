@@ -39,18 +39,19 @@ module "nat_gateway" {
   nat_gateways = var.nat_gateways
 }
 
-module "nat_association" {
-  depends_on = [
-    module.nat_gateway,
-    module.public_ip,
-    module.subnet
-  ]
+# module "nat_association" {
+#   depends_on = [
+#     module.nat_gateway,
+#     module.public_ip,
+#     module.subnet
+#   ]
 
-  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-networking.git//modules/azurerm_nat_association"
+#   source = "git::https://github.com/sharanjeetaulakh/terraform-azure-networking.git//modules/azurerm_nat_association"
 
-  nat_public_ip_associations = var.nat_public_ip_associations
-  nat_subnet_associations    = var.nat_subnet_associations
-}
+#   nat_public_ip_associations = var.nat_public_ip_associations
+
+#   nat_subnet_associations = var.nat_subnet_associations
+# }
 
 module "nic" {
   depends_on = [module.subnet, module.public_ip]
