@@ -180,25 +180,4 @@ Module declarations are maintained in main.tf.
 Azure resource lookups are maintained in data.tf.
 Variable declarations are maintained in variables.tf.
 Provider configuration is maintained in providers.tf.
-Data sources retrieve Azure resource IDs for module associations.
-Ensure resource names and Resource Group names match across configurations.
-Review the Terraform plan before applying any infrastructure changes.
-Best Practices
-Use reusable Terraform modules.
-Keep environment-specific values separate from Terraform code.
-Avoid hardcoding sensitive information.
-Use remote Terraform state storage for team collaboration.
-Use version control for infrastructure code.
-Review Terraform plans before deployment.
-Avoid committing .terraform/, state files, and sensitive credentials to Git.
-Author
-
-Project: Azure Infrastructure Automation
-
-Technology: Terraform, Microsoft Azure, Azure CLI, GitHub
-
-Environment: Development
-
-License
-
-This project is intended for learning, development, and infrastructure automation purposes.
+**Data
