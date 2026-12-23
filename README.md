@@ -1,143 +1,154 @@
-# Azure Infrastructure Deployment Using Terraform Modules
+# ☁️ Azure Infrastructure as Code | Terraform
 
 <p align="center">
-  <strong>Modular Infrastructure as Code | Azure | Terraform | GitHub</strong>
+  <img src="https://img.shields.io/badge/Cloud-Microsoft%20Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white"/>
+  <img src="https://img.shields.io/badge/IaC-Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Automation-GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Cloud-Microsoft%20Azure-0078D4?logo=microsoftazure&logoColor=white" />
-  <img src="https://img.shields.io/badge/IaC-Terraform-7B42BC?logo=terraform&logoColor=white" />
-  <img src="https://img.shields.io/badge/Environment-Development-2EA44F" />
-  <img src="https://img.shields.io/badge/Architecture-Modular-orange" />
+  <b>Building scalable, reusable and production-oriented Azure infrastructure with Terraform.</b>
 </p>
 
 ---
 
-## Overview
+## 🚀 Project Overview
 
-This project automates the deployment of Azure networking infrastructure using **reusable Terraform modules hosted in GitHub repositories**.
+This repository demonstrates an end-to-end Azure infrastructure deployment using reusable Terraform modules hosted on GitHub.
 
-It follows a modular Infrastructure as Code (IaC) approach, allowing Azure resources to be provisioned, managed, and maintained through centralized configuration and reusable components.
+Each Azure resource is managed independently through modular configurations, making infrastructure easier to maintain, reuse and scale across multiple environments.
 
-The implementation focuses on a Development environment with scalable networking components and clearly defined resource dependencies.
-
-## Architecture
-
-The deployment provisions the following Azure infrastructure components:
-
-- Azure Resource Group
-- Virtual Network (VNet)
-- Subnets
-- Network Security Groups (NSGs)
-- NSG–Subnet Associations
-- Public IP Address
-- NAT Gateway
-- NAT Gateway–Public IP Association
-- NAT Gateway–Subnet Association
-- Network Interface (NIC)
-
-## Infrastructure Architecture
+## 🏗️ Infrastructure Architecture
 
 ```text
-                  Azure Subscription
-                         |
-                         v
-                  Resource Group
-                         |
-                         v
-                  Virtual Network
-                         |
-                         v
-                      Subnets
-                         |
-             +-----------+-----------+
-             |                       |
-             v                       v
-            NSG                  NAT Gateway
-             |                       |
-             v                       v
-       NSG Association          Public IP
-                                     |
-                                     v
-                           NAT Gateway Public IP
-                               Association
-                                     |
-                                     v
-                           NAT Gateway Subnet
-                               Association
-
-                    Subnet + Public IP
-                           |
-                           v
-                  Network Interface
+                 AZURE CLOUD
+                      │
+               Resource Group
+                      │
+              Virtual Network
+                      │
+                   Subnet
+                      │
+           ┌──────────┴──────────┐
+           │                     │
+          NSG                 NAT Gateway
+           │                     │
+     NSG Association       NAT Association
+           │                     │
+           └──────────┬──────────┘
+                      │
+                  Public IP
+                      │
+               Network Interface
+                      │
+                Linux VM
 ```
 
-## Project Structure
+## 📦 Terraform Modules
+
+| # | Azure Resource | Module |
+|---|---|---|
+| 01 | Resource Group | [terraform-azure-resource-group](https://github.com/sharanjeetaulakh/terraform-azure-resource-group) |
+| 02 | Virtual Network | [terraform-azure-vnet](https://github.com/sharanjeetaulakh/terraform-azure-vnet) |
+| 03 | Subnet | [terraform-azure-subnet](https://github.com/sharanjeetaulakh/terraform-azure-subnet) |
+| 04 | Network Security Group | [terraform-azure-nsg](https://github.com/sharanjeetaulakh/terraform-azure-nsg) |
+| 05 | NSG Association | [terraform-azure-nsg-association](https://github.com/sharanjeetaulakh/terraform-azure-nsg-association) |
+| 06 | Public IP | [terraform-azure-public-ip](https://github.com/sharanjeetaulakh/terraform-azure-public-ip) |
+| 07 | NAT Gateway | [terraform-azure-nat-gateway](https://github.com/sharanjeetaulakh/terraform-azure-nat-gateway) |
+| 08 | NAT Associations | [terraform-azure-nat-associations](https://github.com/sharanjeetaulakh/terraform-azure-nat-associations) |
+| 09 | Network Interface | [terraform-azure-nic](https://github.com/sharanjeetaulakh/terraform-azure-nic) |
+| 10 | Linux Virtual Machine | [terraform-azure-linux-vm](https://github.com/sharanjeetaulakh/terraform-azure-linux-vm) |
+
+## ⚙️ Key Features
+
+- ♻️ Reusable GitHub Terraform modules
+- 🔄 Dynamic resource provisioning using `for_each`
+- 🌍 Environment-specific configurations
+- 🧩 Modular infrastructure design
+- 🔐 Network security configuration
+- 📡 Public IP and NAT Gateway integration
+- 🖥️ Linux Virtual Machine provisioning
+- 📈 Scalable and maintainable architecture
+
+## 📁 Project Structure
 
 ```text
-dev/
+terraform-azure-infrastructure/
+│
 ├── main.tf
-├── data.tf
+├── provider.tf
 ├── variables.tf
-├── providers.tf
-├── dev.tfvars
-└── README.md
+├── terraform.tfvars
+├── outputs.tf
+│
+└── environments/
+    ├── dev/
+    └── qa/
 ```
 
-| File | Responsibility |
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
 |---|---|
-| `main.tf` | Reusable module declarations |
-| `data.tf` | Azure resource data lookups |
-| `variables.tf` | Input variable definitions |
-| `providers.tf` | Terraform and AzureRM provider configuration |
-| `dev.tfvars` | Development environment values |
-| `README.md` | Project documentation |
+| Microsoft Azure | Cloud Infrastructure |
+| Terraform | Infrastructure as Code |
+| Azure CLI | Authentication & Management |
+| GitHub | Module Source Control |
+| Linux | Virtual Machine Operating System |
 
-## Reusable Terraform Modules
+## 🚀 Deployment Workflow
 
-The project consumes modules from GitHub repositories.
-
-| Module | Responsibility |
-|---|---|
-| Resource Group | Creates Azure Resource Groups |
-| VNet | Provisions Virtual Networks |
-| Subnet | Creates VNet Subnets |
-| NSG | Creates Network Security Groups |
-| NSG Association | Associates NSGs with Subnets |
-| Public IP | Provisions Public IP Addresses |
-| NAT Gateway | Creates NAT Gateway resources |
-| NAT Association | Connects NAT Gateways with Public IPs and Subnets |
-| NIC | Creates Network Interfaces |
-
-### GitHub Module Sources
-
-**Resource Group Module**
-
-```hcl
-git::https://github.com/sharanjeetaulakh/terraform-azure-resource-group.git
+**Step 1 — Authenticate**
+```bash
+az login
 ```
 
-**Azure Networking Modules**
-
-```hcl
-git::https://github.com/sharanjeetaulakh/terraform-azure-networking.git//modules/<module-folder>
+**Step 2 — Initialize**
+```bash
+terraform init
 ```
 
-Each networking module is maintained independently within the shared repository and referenced through its respective module directory.
-
-## Environment Configuration
-
-Development-specific configurations are maintained in `dev.tfvars`.
-
-Example:
-
-```hcl
-rgs = {
-  dev = {
-    name     = "rg-nextops-dev-001"
-    location = "Central India"
-  }
-}
+**Step 3 — Validate**
+```bash
+terraform validate
 ```
 
-The configuration supports centralized management of
+**Step 4 — Format**
+```bash
+terraform fmt -recursive
+```
+
+**Step 5 — Plan**
+```bash
+terraform plan
+```
+
+**Step 6 — Apply**
+```bash
+terraform apply
+```
+
+**Step 7 — Destroy**
+```bash
+terraform destroy
+```
+
+## 🌐 Environment Strategy
+
+The same reusable infrastructure modules can be configured for:
+
+- `dev` – Development
+- `qa` – Quality Assurance
+- `test` – Testing
+- `prod` – Production
+
+Resource configurations can be adjusted independently through environment-specific variable files.
+
+---
+
+<p align="center">
+  <b>⚡ Automate. Standardize. Scale.</b>
+  <br/>
+  <sub>Azure Infrastructure | Terraform | DevOps Engineering</sub>
+</p>
