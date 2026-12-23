@@ -1,2 +1,9 @@
-variable "rgs"{}
-variable "common_tags"{}
+variable "rgs" {}
+variable "vnets" {}
+variable "subnets" {}
+variable "nsgs" {}
+variable "nsg_associations" {}
+variable "public_ips" {}
+variable "nat_gateways" {}
+variable "nat_associations" {}
+variable "nics" {}
