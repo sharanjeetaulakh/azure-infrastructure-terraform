@@ -8,14 +8,14 @@
 </p>
 
 <p align="center">
-  <b>Building scalable, reusable and production-oriented Azure infrastructure with Terraform.</b>
+  **Building scalable, reusable and production-oriented Azure infrastructure with Terraform.**
 </p>
 
 ---
 
 ## 🚀 Project Overview
 
-This repository demonstrates an end-to-end Azure infrastructure deployment using reusable Terraform modules hosted on GitHub.
+This repository demonstrates end-to-end Azure infrastructure deployment using reusable Terraform modules hosted on GitHub.
 
 Each Azure resource is managed independently through modular configurations, making infrastructure easier to maintain, reuse and scale across multiple environments.
 
@@ -44,21 +44,6 @@ Each Azure resource is managed independently through modular configurations, mak
                       │
                 Linux VM
 ```
-
-## 📦 Terraform Modules
-
-| # | Azure Resource | Module |
-|---|---|---|
-| 01 | Resource Group | [terraform-azure-resource-group](https://github.com/sharanjeetaulakh/terraform-azure-resource-group) |
-| 02 | Virtual Network | [terraform-azure-vnet](https://github.com/sharanjeetaulakh/terraform-azure-vnet) |
-| 03 | Subnet | [terraform-azure-subnet](https://github.com/sharanjeetaulakh/terraform-azure-subnet) |
-| 04 | Network Security Group | [terraform-azure-nsg](https://github.com/sharanjeetaulakh/terraform-azure-nsg) |
-| 05 | NSG Association | [terraform-azure-nsg-association](https://github.com/sharanjeetaulakh/terraform-azure-nsg-association) |
-| 06 | Public IP | [terraform-azure-public-ip](https://github.com/sharanjeetaulakh/terraform-azure-public-ip) |
-| 07 | NAT Gateway | [terraform-azure-nat-gateway](https://github.com/sharanjeetaulakh/terraform-azure-nat-gateway) |
-| 08 | NAT Associations | [terraform-azure-nat-associations](https://github.com/sharanjeetaulakh/terraform-azure-nat-associations) |
-| 09 | Network Interface | [terraform-azure-nic](https://github.com/sharanjeetaulakh/terraform-azure-nic) |
-| 10 | Linux Virtual Machine | [terraform-azure-linux-vm](https://github.com/sharanjeetaulakh/terraform-azure-linux-vm) |
 
 ## ⚙️ Key Features
 
@@ -99,37 +84,37 @@ terraform-azure-infrastructure/
 
 ## 🚀 Deployment Workflow
 
-**Step 1 — Authenticate**
+**01 — Authenticate**
 ```bash
 az login
 ```
 
-**Step 2 — Initialize**
+**02 — Initialize**
 ```bash
 terraform init
 ```
 
-**Step 3 — Validate**
+**03 — Validate**
 ```bash
 terraform validate
 ```
 
-**Step 4 — Format**
+**04 — Format**
 ```bash
 terraform fmt -recursive
 ```
 
-**Step 5 — Plan**
+**05 — Plan**
 ```bash
 terraform plan
 ```
 
-**Step 6 — Apply**
+**06 — Apply**
 ```bash
 terraform apply
 ```
 
-**Step 7 — Destroy**
+**07 — Destroy**
 ```bash
 terraform destroy
 ```
@@ -148,7 +133,7 @@ Resource configurations can be adjusted independently through environment-specif
 ---
 
 <p align="center">
-  <b>⚡ Automate. Standardize. Scale.</b>
+  **⚡ Automate. Standardize. Scale.**
   <br/>
   <sub>Azure Infrastructure | Terraform | DevOps Engineering</sub>
 </p>
