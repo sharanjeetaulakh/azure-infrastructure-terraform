@@ -1,3 +1,4 @@
+
 data "azurerm_nat_gateway" "nat" {
   for_each = var.nat_public_ip_associations
 
