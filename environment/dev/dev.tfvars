@@ -82,29 +82,29 @@ nat_gateways = {
     sku_name            = "Standard"
   }
 }
-#   nat_public_ip_associations = {
-#   association01 = {
-#     nat_gateway_name    = "nat-nextops-dev-01"
-#     public_ip_name      = "pip-nextops-dev-01"
-#     resource_group_name = "rg-nextops-dev-01"
-#   }
-# }
+nat_public_ip_associations = {
+  association01 = {
+    nat_gateway_name    = "nat-nextops-dev-01"
+    public_ip_name      = "pip-nextops-dev-01"
+    resource_group_name = "rg-nextops-dev-01"
+  }
+}
 
-# nat_subnet_associations = {
-#   association02 = {
-#     nat_gateway_name     = "nat-nextops-dev-01"
-#     subnet_name          = "snet-web-dev-01"
-#     virtual_network_name = "vnet-nextops-dev-01"
-#     resource_group_name  = "rg-nextops-dev-01"
-#   }
+nat_subnet_associations = {
+  association02 = {
+    nat_gateway_name     = "nat-nextops-dev-01"
+    subnet_name          = "snet-web-dev-01"
+    virtual_network_name = "vnet-nextops-dev-01"
+    resource_group_name  = "rg-nextops-dev-01"
+  }
 
-#   association03 = {
-#     nat_gateway_name     = "nat-nextops-dev-01"
-#     subnet_name          = "snet-app-dev-01"
-#     virtual_network_name = "vnet-nextops-dev-01"
-#     resource_group_name  = "rg-nextops-dev-01"
-#   }
-# }
+  association03 = {
+    nat_gateway_name     = "nat-nextops-dev-01"
+    subnet_name          = "snet-app-dev-01"
+    virtual_network_name = "vnet-nextops-dev-01"
+    resource_group_name  = "rg-nextops-dev-01"
+  }
+}
 
 
 
