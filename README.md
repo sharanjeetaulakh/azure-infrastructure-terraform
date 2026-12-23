@@ -3,7 +3,11 @@ Overview
 
 This project provisions Azure infrastructure using reusable Terraform modules hosted on GitHub.
 
+<<<<<<< HEAD
 The infrastructure is designed for a Development environment and follows a modular approach to create and manage Azure networking resources.
+=======
+The infrastructure is designed for a Development Environment and follows a modular approach to create and manage Azure networking resources.
+>>>>>>> 1b3d6bd (Add Azure infrastructure README)
 
 Architecture
 
@@ -44,6 +48,7 @@ NAT Gateway	Creates NAT Gateways
 NAT Association	Associates NAT Gateway with Public IP and Subnets
 NIC	Creates Network Interfaces
 GitHub Module Sources
+<<<<<<< HEAD
 
 Resource Group
 
@@ -53,6 +58,13 @@ git::https://github.com/sharanjeetaulakh/terraform-azure-resource-group.git
 
 Azure Networking
 
+=======
+Resource Group
+hcl
+git::https://github.com/sharanjeetaulakh/terraform-azure-resource-group.git
+
+Azure Networking
+>>>>>>> 1b3d6bd (Add Azure infrastructure README)
 hcl
 git::https://github.com/sharanjeetaulakh/terraform-azure-networking.git
 
@@ -180,4 +192,25 @@ Module declarations are maintained in main.tf.
 Azure resource lookups are maintained in data.tf.
 Variable declarations are maintained in variables.tf.
 Provider configuration is maintained in providers.tf.
+<<<<<<< HEAD
 **Data
+=======
+Data sources retrieve Azure resource IDs for module associations.
+Ensure resource names and Resource Group names match across configurations.
+Review the Terraform plan before applying any infrastructure changes.
+Best Practices
+Use reusable Terraform modules.
+Keep environment-specific values separate from Terraform code.
+Avoid hardcoding sensitive information.
+Use remote Terraform state storage for team collaboration.
+Use version control for infrastructure code.
+Review Terraform plans before deployment.
+Avoid committing .terraform/, state files, and sensitive credentials to Git.
+Author
+Project: Azure Infrastructure Automation
+Technology: Terraform, Microsoft Azure, Azure CLI, GitHub
+Environment: Development
+License
+
+This project is intended for learning, development, and infrastructure automation purposes.
+>>>>>>> 1b3d6bd (Add Azure infrastructure README)
