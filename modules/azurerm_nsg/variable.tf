@@ -1,1 +1,1 @@
-variable "nsgs"{}
+variable "nsgs" {}

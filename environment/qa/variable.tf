@@ -1,2 +1,2 @@
-variable "rgs"{}
-variable "common_tags"{}
+variable "rgs" {}
+variable "common_tags" {}
