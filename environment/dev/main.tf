@@ -117,3 +117,42 @@ module "linux_vm" {
 
   admin_password_linux = var.admin_password_linux
 }
+resource "azurerm_network_security_rule" "vm_ports" {
+  for_each = {
+    ssh = {
+      name     = "Allow-SSH-22"
+      priority = 200
+      port     = "22"
+      source   = "YOUR_PUBLIC_IP/32"
+    }
+
+    http = {
+      name     = "Allow-HTTP-80"
+      priority = 210
+      port     = "80"
+      source   = "*"
+    }
+
+    postgresql = {
+      name     = "Allow-PostgreSQL-5432"
+      priority = 220
+      port     = "5432"
+      source   = "10.0.0.0/16"
+    }
+  }
+
+  name                        = each.value.name
+  priority                    = each.value.priority
+  direction                   = "Inbound"
+  access                      = "Allow"
+  protocol                    = "Tcp"
+  source_port_range           = "*"
+  destination_port_range      = each.value.port
+  source_address_prefix       = each.value.source
+  destination_address_prefix  = "*"
+
+  resource_group_name         = var.nsgs["nsg02"].resource_group_name
+  network_security_group_name = var.nsgs["nsg02"].name
+
+  depends_on = [module.nsg]
+}
