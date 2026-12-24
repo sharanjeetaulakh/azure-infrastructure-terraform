@@ -53,8 +53,18 @@ nsgs = {
 }
 
 public_ips = {
+  # NAT Gateway Public IP
   pip01 = {
     name                = "pip-nextops-dev-01"
+    location            = "Central India"
+    resource_group_name = "rg-nextops-dev-001"
+    allocation_method   = "Static"
+    sku                 = "Standard"
+  }
+
+  # VM Public IP
+  pip02 = {
+    name                = "pip-nextops-vm-dev-01"
     location            = "Central India"
     resource_group_name = "rg-nextops-dev-001"
     allocation_method   = "Static"
@@ -96,30 +106,33 @@ nat_public_ip_associations = {
 }
 
 nat_subnet_associations = {
-  association02 = {
+  association01 = {
     subnet_name          = "snet-web-dev-01"
     virtual_network_name = "vnet-nextops-dev-01"
     nat_gateway_name     = "nat-nextops-dev-01"
     resource_group_name  = "rg-nextops-dev-001"
   }
 
-  association03 = {
+  association02 = {
     subnet_name          = "snet-app-dev-01"
     virtual_network_name = "vnet-nextops-dev-01"
     nat_gateway_name     = "nat-nextops-dev-01"
     resource_group_name  = "rg-nextops-dev-001"
   }
 }
-
 nics = {
   nic01 = {
     name                          = "nic-nextops-dev-01"
     location                      = "Central India"
     resource_group_name           = "rg-nextops-dev-001"
     ip_configuration_name         = "internal"
-    subnet_name                   = "snet-web-dev-01"
-    virtual_network_name          = "vnet-nextops-dev-01"
     private_ip_address_allocation = "Dynamic"
+
+    subnet_name          = "snet-app-dev-01"
+    virtual_network_name = "vnet-nextops-dev-01"
+
+    # VM Public IP
+    public_ip_name = "pip-nextops-vm-dev-01"
   }
 }
 vms-linux = {
@@ -130,7 +143,7 @@ vms-linux = {
     size                = "Standard_D2s_v5"
 
     admin_username = "azureadmin"
- admin_password = "h@llo123"
+
     nic_name = "nic-nextops-dev-01"
 
     caching              = "ReadWrite"
@@ -142,3 +155,4 @@ vms-linux = {
     version   = "latest"
   }
 }
+

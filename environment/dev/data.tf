@@ -43,7 +43,7 @@ data "azurerm_nat_gateway" "nat" {
 
 
 # =====================================================
-# 4. PUBLIC IP LOOKUP
+# 4. NAT PUBLIC IP LOOKUP
 # =====================================================
 
 data "azurerm_public_ip" "pip" {
@@ -97,4 +97,18 @@ data "azurerm_subnet" "nic_subnet" {
   name                 = each.value.subnet_name
   virtual_network_name = each.value.virtual_network_name
   resource_group_name  = each.value.resource_group_name
+}
+
+
+# =====================================================
+# 8. NIC PUBLIC IP LOOKUP
+# =====================================================
+
+data "azurerm_public_ip" "nic_pip" {
+  for_each = var.nics
+
+  depends_on = [module.public_ip]
+
+  name                = each.value.public_ip_name
+  resource_group_name = each.value.resource_group_name
 }

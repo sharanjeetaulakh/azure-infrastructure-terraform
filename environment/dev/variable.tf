@@ -1,50 +1,61 @@
 
 variable "rgs" {
-  type = any
+  description = "Azure Resource Groups configuration"
+  type        = any
 }
 
 variable "vnets" {
-  type = any
+  description = "Azure Virtual Networks configuration"
+  type        = any
 }
 
 variable "subnets" {
-  type = any
+  description = "Azure Subnets configuration"
+  type        = any
 }
 
 variable "nsgs" {
-  type = any
-}
-
-variable "nsg_associations" {
-  type = any
+  description = "Network Security Groups configuration"
+  type        = any
 }
 
 variable "public_ips" {
-  type = any
+  description = "Azure Public IP configurations"
+  type        = any
 }
 
 variable "nat_gateways" {
-  type = any
+  description = "Azure NAT Gateway configurations"
+  type        = any
+}
+
+variable "nsg_associations" {
+  description = "Subnet NSG associations"
+  type        = any
 }
 
 variable "nat_public_ip_associations" {
-  type = any
+  description = "NAT Gateway Public IP associations"
+  type        = any
 }
 
 variable "nat_subnet_associations" {
-  type = any
+  description = "NAT Gateway subnet associations"
+  type        = any
 }
 
 variable "nics" {
-  type = any
+  description = "Network Interface configurations"
+  type        = any
 }
 
 variable "vms-linux" {
-  type = any
+  description = "Linux Virtual Machine configurations"
+  type        = any
 }
 
 variable "admin_password_linux" {
-  description = "Administrator password for Linux virtual machines"
+  description = "Linux VM administrator password"
   type        = string
   sensitive   = true
 }
