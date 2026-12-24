@@ -97,6 +97,9 @@ module "nic" {
 module "linux_vm" {
   source = "git::https://github.com/sharanjeetaulakh/terraform-azure-linux-vm.git//modules?ref=main"
 
+  module "linux_vm" {
+  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-linux-vm.git//modules?ref=main"
+
   vms-linux = {
     vm01 = {
       name                 = var.vms-linux["vm01"].name
@@ -116,4 +119,5 @@ module "linux_vm" {
   }
 
   admin_password_linux = var.admin_password_linux
+}
 }
