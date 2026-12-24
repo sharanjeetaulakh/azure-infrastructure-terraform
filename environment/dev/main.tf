@@ -78,7 +78,6 @@ module "nat_association" {
   nat_subnet_associations = var.nat_subnet_associations
 }
 
-
 module "nic" {
   source = "git::https://github.com/sharanjeetaulakh/terraform-azure-networking.git//modules/azurerm_nic?ref=main"
 
@@ -88,14 +87,7 @@ module "nic" {
   ]
 
   nics = {
-    nic01 = {
-      name                          = var.nics["nic01"].name
-      location                      = var.nics["nic01"].location
-      resource_group_name           = var.nics["nic01"].resource_group_name
-      ip_configuration_name         = var.nics["nic01"].ip_configuration_name
-      private_ip_address_allocation = var.nics["nic01"].private_ip_address_allocation
-      subnet_id                     = data.azurerm_subnet.nic_subnet["nic01"].id
-    }
+    for_each = var.nics
   }
 }
 module "linux_vm" {
