@@ -80,7 +80,6 @@ nat_gateways = {
     sku_name            = "Standard"
   }
 }
-
 nsg_associations = {
   association01 = {
     subnet_name          = "snet-web-dev-01"
