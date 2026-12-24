@@ -101,8 +101,25 @@ module "nic" {
   }
 }
 module "linux_vm" {
-  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-linux-vm.git//modules"
+  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-linux-vm.git//modules?ref=main"
 
-  vms-linux          = var.vms-linux
+  vms-linux = {
+    vm01 = {
+      name                 = var.vms-linux["vm01"].name
+      resource_group_name  = var.vms-linux["vm01"].resource_group_name
+      location             = var.vms-linux["vm01"].location
+      size                 = var.vms-linux["vm01"].size
+      admin_username       = var.vms-linux["vm01"].admin_username
+      caching              = var.vms-linux["vm01"].caching
+      storage_account_type = var.vms-linux["vm01"].storage_account_type
+      publisher            = var.vms-linux["vm01"].publisher
+      offer                = var.vms-linux["vm01"].offer
+      sku                  = var.vms-linux["vm01"].sku
+      version              = var.vms-linux["vm01"].version
+
+      nic_id = module.nic.nic_id
+    }
+  }
+
   admin_password_linux = var.admin_password_linux
 }
