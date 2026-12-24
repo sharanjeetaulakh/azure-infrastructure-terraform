@@ -59,7 +59,7 @@ module "public_ip" {
 module "nat_gateway" {
   source = "git::https://github.com/sharanjeetaulakh/terraform-azure-networking.git//modules/azurerm_nat_gateway?ref=main"
 
-  depends_on = [module.rg]
+  depends_on   = [module.rg]
   nat_gateways = var.nat_gateways
 }
 
@@ -88,16 +88,14 @@ module "nic" {
       resource_group_name           = var.nics["nic01"].resource_group_name
       ip_configuration_name         = var.nics["nic01"].ip_configuration_name
       private_ip_address_allocation = var.nics["nic01"].private_ip_address_allocation
-
-      subnet_id         = data.azurerm_subnet.nic_subnet["nic01"].id
-      public_ip_address_id = data.azurerm_public_ip.nic_pip["nic01"].id
+      subnet_id                     = data.azurerm_subnet.nic_subnet["nic01"].id
+      public_ip_address_id          = data.azurerm_public_ip.nic_pip["nic01"].id
     }
   }
 }
-module "linux_vm" {
-  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-linux-vm.git//modules?ref=main"
 
-  module "linux_vm" {
+# Linux VM module – separate root-level block
+module "linux_vm" {
   source = "git::https://github.com/sharanjeetaulakh/terraform-azure-linux-vm.git//modules?ref=main"
 
   vms-linux = {
@@ -113,11 +111,9 @@ module "linux_vm" {
       offer                = var.vms-linux["vm01"].offer
       sku                  = var.vms-linux["vm01"].sku
       version              = var.vms-linux["vm01"].version
-
-      nic_id = module.nic.nic_id
+      nic_id               = module.nic.nic_id
     }
   }
 
   admin_password_linux = var.admin_password_linux
-}
 }
