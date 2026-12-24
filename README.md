@@ -1,184 +1,185 @@
-☁️ Azure Infrastructure Automation using Terraform
+☁️ Azure Infrastructure Automation
+Infrastructure as Code | Terraform | Microsoft Azure
 
 <p align="center">
-<img src="https://img.shields.io/badge/Cloud-Microsoft%20Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white"/>
-<img src="https://img.shields.io/badge/IaC-Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white"/>
-<img src="https://img.shields.io/badge/OS-Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white"/>
-<img src="https://img.shields.io/badge/Environment-Dev-success?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/AZURE-Cloud%20Infrastructure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white"/>
+<img src="https://img.shields.io/badge/TERRAFORM-Infrastructure%20as%20Code-7B42BC?style=for-the-badge&logo=terraform&logoColor=white"/>
+<img src="https://img.shields.io/badge/UBUNTU-22.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white"/>
+<img src="https://img.shields.io/badge/ENVIRONMENT-DEVELOPMENT-success?style=for-the-badge"/>
 </p>
 
 <p align="center">
-<b>Automating Azure Cloud Infrastructure with Terraform & Reusable Modules</b>
+<b>🚀 Automating Cloud Infrastructure | Building Scalable Azure Environments</b>
 </p>
 
-🚀 Project Overview
+🌐 About The Project
 
-This project focuses on automating the provisioning of Microsoft Azure infrastructure using Terraform (Infrastructure as Code).
+Welcome to my Azure Infrastructure Automation Project!
 
-It uses reusable Terraform modules to deploy a complete Azure networking and compute environment, reducing manual configuration and making infrastructure deployment consistent, scalable, and repeatable.
+This repository demonstrates how to provision and manage Azure cloud infrastructure using Terraform and reusable modules.
 
-The infrastructure is designed with a modular architecture and follows DevOps best practices.
+The goal is to automate the deployment of networking and compute resources while following Infrastructure as Code (IaC) principles.
 
-🏗️ Architecture Overview
+Instead of manually creating resources through Azure Portal, this project uses Terraform to deploy infrastructure in a consistent, repeatable, and maintainable way.
+
+🏗️ Infrastructure Architecture
+
+<p align="center">
+<img src="https://img.shields.io/badge/Architecture-Azure%20Cloud-blue?style=for-the-badge"/>
+</p>
+
 text
-                 AZURE CLOUD
-                      |
-              Resource Group
-                      |
-              Virtual Network
-                      |
-          +-----------+-----------+
-          |           |           |
-       Web Subnet  App Subnet  DB Subnet
-          |           |           |
-         NSG         NSG        Security
-          |           |           |
-          +-----------+-----------+
-                      |
-                 NAT Gateway
-                      |
-                  Public IP
-                      |
-              Network Interface
-                      |
-                Linux VM
-                Ubuntu 22.04
+                   ☁️ MICROSOFT AZURE
+                           |
+                    📦 Resource Group
+                           |
+                    🌐 Virtual Network
+                           |
+             +-------------+-------------+
+             |             |             |
+          Web Subnet    App Subnet    DB Subnet
+             |             |             |
+            NSG           NSG         Security
+             |             |             |
+             +-------------+-------------+
+                           |
+                     NAT Gateway
+                           |
+                       Public IP
+                           |
+                    Network Interface
+                           |
+                     🖥️ Linux VM
+                       Ubuntu 22.04
 
-🛠️ Azure Resources Provisioned
-Resource	Description
-Resource Group	Azure resource organization
-Virtual Network	Private network environment
-Subnets	Network segmentation
-NSG	Network traffic security
-NSG Association	Security group attachment
-Public IP	Public network addressing
-NAT Gateway	Outbound internet connectivity
-NAT Associations	NAT subnet and IP attachment
-NIC	Virtual machine networking
-Linux VM	Ubuntu-based virtual machine
-💻 Tech Stack
-Technology	Purpose
-Microsoft Azure	Cloud Platform
-Terraform	Infrastructure as Code
-HCL	Configuration Language
-Git & GitHub	Version Control
-Azure CLI	Cloud Authentication
-Ubuntu 22.04	Linux Operating System
-📂 Repository Structure
+⚡ Infrastructure Components
+Azure Resource	Purpose
+📦 Resource Group	Organizes Azure resources
+🌐 Virtual Network	Private network infrastructure
+🔹 Subnets	Network segmentation
+🛡️ NSG	Network traffic security
+🔗 NSG Association	Connects NSG with subnet
+🌍 Public IP	Public IP connectivity
+🚦 NAT Gateway	Outbound internet connectivity
+🔌 NIC	Virtual machine networking
+🖥️ Linux VM	Ubuntu virtual machine
+🧰 Technology Stack
+
+<p align="center">
+<img src="https://skillicons.dev/icons?i=azure,terraform,linux,bash,git,github,vscode"/>
+</p>
+
+Technology	Usage
+Microsoft Azure	Cloud infrastructure
+Terraform	Infrastructure automation
+HCL	Infrastructure configuration
+Azure CLI	Azure authentication
+Git & GitHub	Version control
+Ubuntu	Linux operating system
+📁 Project Structure
 text
-environment/
-└── dev/
-    ├── main.tf
-    ├── variable.tf
-    ├── dev.tfvars
-    ├── provider.tf
-    ├── output.tf
-    └── README.md
+📦 nextops-infrastructure-as-code
+ ┣ 📂 environment
+ ┃ ┗ 📂 dev
+ ┃   ┣ 📜 main.tf
+ ┃   ┣ 📜 variable.tf
+ ┃   ┣ 📜 provider.tf
+ ┃   ┣ 📜 dev.tfvars
+ ┃   ┗ 📜 output.tf
+ ┣ 📜 .gitignore
+ ┗ 📜 README.md
 
-⚙️ Deployment Guide
-1️⃣ Prerequisites
+🚀 Deployment Workflow
 
-Install the following tools:
+Follow these steps to deploy the infrastructure.
 
-Terraform
-Azure CLI
-Git
-Active Azure Subscription
-2️⃣ Clone Repository
+Step 01 — Clone Repository
 bash
-git clone <YOUR_REPOSITORY_URL>
+git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd environment/dev
 
-3️⃣ Authenticate with Azure
+Step 02 — Azure Authentication
 bash
 az login
 
+Step 03 — Configure Variables
 
-Verify subscription:
+Update dev.tfvars with your resource names, network configuration, VM specifications and other required values.
 
-bash
-az account show
-
-4️⃣ Configure Variables
-
-Update dev.tfvars with your Azure resource configuration.
-
-Configure resource names, locations, networking details, VM specifications, and credentials.
-
-Never commit passwords or sensitive information to GitHub.
-
-5️⃣ Initialize Terraform
+Step 04 — Initialize Terraform
 bash
 terraform init
 
-
-Downloads the required providers and reusable modules.
-
-6️⃣ Validate Configuration
+Step 05 — Validate Configuration
 bash
 terraform validate
 
-
-Checks Terraform configuration for errors.
-
-7️⃣ Format Code
+Step 06 — Format Terraform Code
 bash
 terraform fmt -recursive
 
-8️⃣ Review Infrastructure Plan
+Step 07 — Review Deployment Plan
 bash
 terraform plan -var-file="dev.tfvars"
 
-
-Reviews the resources Terraform intends to create.
-
-9️⃣ Deploy Infrastructure
+Step 08 — Deploy Azure Infrastructure
 bash
 terraform apply -var-file="dev.tfvars"
 
 
-Type yes to confirm deployment.
+Type yes to confirm.
 
-🔟 Destroy Infrastructure
+Step 09 — Verify Resources
+bash
+az resource list --output table
+
+Step 10 — Destroy Infrastructure
 bash
 terraform destroy -var-file="dev.tfvars"
 
 
-Removes the infrastructure managed by Terraform after confirmation.
+⚠️ This command deletes the Terraform-managed infrastructure after confirmation.
 
-⚠️ Warning: This operation permanently deletes managed resources.
+🔐 Security Practices
+Sensitive credentials are not committed to GitHub.
+Terraform state files are excluded from version control.
+Azure access should follow least-privilege principles.
+Production secrets should be stored securely using Azure Key Vault.
+Use secure authentication instead of hardcoded credentials.
+🎓 What I Learned
+Designing modular Terraform configurations.
+Automating Azure resource provisioning.
+Implementing Azure Virtual Network architecture.
+Configuring subnet-level NSG associations.
+Integrating NAT Gateway and Public IP.
+Deploying Linux Virtual Machines.
+Managing infrastructure through Terraform lifecycle commands.
+💡 Project Goals
 
-🔐 Security Best Practices
-Keep credentials outside version control.
-Use sensitive Terraform variables.
-Never upload .tfstate files.
-Use Azure RBAC for access management.
-Follow the principle of least privilege.
-Store production secrets in Azure Key Vault.
-🎯 Key Learning Outcomes
+✔ Automate Azure infrastructure deployment.
 
-Through this project, I worked with:
+✔ Build reusable Terraform modules.
 
-Infrastructure as Code (IaC).
-Modular Terraform architecture.
-Azure networking and subnet segmentation.
-NSG configuration and associations.
-NAT Gateway and Public IP integration.
-Azure NIC and Linux VM provisioning.
-Terraform variables and reusable modules.
-Infrastructure lifecycle management.
-🌟 Project Highlights
-Modular and reusable Terraform configuration.
-Automated Azure resource provisioning.
-Centralized variable management.
-Repeatable development environment deployment.
-Networking and compute infrastructure integration.
-👨‍💻 Author
+✔ Understand Azure networking architecture.
 
-DevOps | Cloud | Infrastructure Automation
+✔ Reduce manual cloud configuration.
 
-Built with ❤️ using Terraform and Microsoft Azure.
+✔ Follow Infrastructure as Code best practices.
+
+👨‍💻 Connect & Explore
+
+Project Domain: Cloud & DevOps Engineering
+
+Cloud Platform: Microsoft Azure
+
+Automation Tool: Terraform
+
+Environment: Development
 
 <p align="center">
-<b>Automate Everything. Deploy Consistently. Scale Confidently. 🚀</b>
+<b>☁️ AUTOMATE • DEPLOY • MANAGE • SCALE 🚀</b>
+</p>
+
+<p align="center">
+<i>Building infrastructure through code, one deployment at a time.</i>
 </p>
