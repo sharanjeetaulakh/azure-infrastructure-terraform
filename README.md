@@ -399,9 +399,7 @@ GitHub: [@sharanjeetaulakh](https://github.com/sharanjeetaulakh)
 
 ## ⭐ Support This Project
 
-If you find this project useful, please give it a ⭐ and support its development.
-
-Your support is appreciated!
+If you find this project useful, please give it a ⭐ and support its development.Your support is appreciated!
 
 
 </p>
