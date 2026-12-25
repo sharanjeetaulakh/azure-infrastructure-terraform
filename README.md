@@ -395,5 +395,13 @@ GitHub: [@sharanjeetaulakh](https://github.com/sharanjeetaulakh)
 ---
 
 <p align="center">
-  <b>☁️ Automate Infrastructure. Simplify Cloud. Scale with Confidence.</b>
+ ---
+
+## ⭐ Support This Project
+
+If you find this project useful, please give it a ⭐ and support its development.
+
+Your support is appreciated!
+
+
 </p>
